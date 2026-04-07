@@ -102,11 +102,18 @@ let userIsLoggedIn = false;
 let userIsBlocked = false;
 let goToPage = "";
 
-// if (userName.length > 0)
-if (userName != "" && userAge >= 18 && !userIsBlocked) {
+const validUserName = userName != "";
+const validUserAge = userAge >= 18;
+if (validUserName && validUserAge && !userIsBlocked) {
     userIsLoggedIn = true;
     goToPage = "/home";
     console.log("en velkomstmelding med console.log");
+} else {
+    const errorMessages = [];
+    if (!validUserName) errorMessages.push(`\"${userName}\" is not a valid username.`);
+    if (!validUserAge) errorMessages.push(`${userAge} is not a valid age.`);
+    if (userIsBlocked) errorMessages.push("User is blocked.");
+    console.log("en feilmelding med console.log:\n> " + errorMessages.join("\n> "));
 }
 
 /******************************************************************************
@@ -125,6 +132,5 @@ at betingelsen din fungerer som den skal.
 ******************************************************************************/
 
 const userMale = false;
-
 const userTitle = userMale ? "Mr." : "Mrs.";
 console.log(userTitle);
